@@ -1,0 +1,137 @@
+
+.sign-in-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    width: 600px;
+    height: 600px;
+    margin: 0 auto;
+    margin-top: 200px;
+    background-color: #dfdddd;
+    background: linear-gradient(90deg, #46dd0f, #3f951f, #6fbe14);
+    border-radius: 10px;
+}
+
+.sign-in-title{
+    font-size: 34px;
+    font-weight: bold;
+    color: #3cff2a;
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 20px;
+}
+
+.sign-in-input{
+
+width: 400px;
+height: 40px;
+border: 1px solid #3cff2a;
+border-radius:10px;
+background-color: #ffffff;
+}
+.sign-in-input2{
+border-radius:10px;
+
+width: 400px;
+height: 40px;
+border: 1px solid #3cff2a;
+background-color: #ffffff;
+}
+
+.sign-in-button{
+    width: 100px;
+    height: 40px;
+    border: 1px solid #3cff2a;
+    border-radius:10px;
+    background-color: #3cff2a;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #46dd0f, #3f951f, #6fbe14);
+
+}
+
+
+.data-title{
+    font-size: 30px;
+    font-weight: bold;
+    color: #63ff55;
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 10px;
+}
+.data-title2{
+    font-size: 30px;
+    font-weight: bold;
+    color: #63ff55;
+    font-family: 'Arial', sans-serif;
+    margin-bottom: 10px;
+}
+
+
+
+
+.sign-up-input{
+    width: 400px;
+    height: 40px;
+    border: 1px solid #3cff2a;
+    border-radius:10px;
+    background-color: #ffffff;
+}
+
+.sign-up-form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    width: 600px;
+    height: 500px;
+    margin: 0 auto;
+    margin-top: 200px;
+    background-color: #dfdddd;
+    background: linear-gradient(90deg, #46dd0f, #3f951f, #6fbe14);
+    border-radius: 10px;
+}
+
+
+.sign-up-title{
+
+    color: #1b7113;
+    font-family: 'Courier New', Courier, monospace;
+    
+}
+
+
+
+.or{
+    display: flex;
+    font-family: 'Courier New', Courier, monospace;
+    color: #15ff00;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+.or p{
+    width: 150px;
+    height: 2px;
+    background-color: #15ff00;
+}
+
+.sign-up-a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #ffffff;
+}
+
+
+.sign-up-link{
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 20px;
+}
+

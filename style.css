@@ -1,0 +1,601 @@
+body {
+    color: #3cff2a;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #171717;
+}
+
+.mega-con {
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+}
+
+.con {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+
+h1 {
+    text-align: center;
+}
+
+input {
+    width: 40%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #3cff2a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    text-align: center;
+    outline: none;
+    background-color: transparent;
+    color: #fff;
+}
+
+/* CARDLAR (BIROZ KICHRAYTIRILDI) */
+.cards ul {
+    display: flex;
+    justify-content: center; 
+    flex-wrap: wrap;          
+    margin: 0 auto; 
+    gap: 15px; /* masofa biroz qisqartirildi */
+    padding: 0;
+    margin-top: 40px;
+    width: 100%;
+    max-width: 1400px;
+}
+
+li {
+    border: 1px solid #3cff2a;
+    border-radius: 10px;
+    list-style: none;
+    width: 240px; /* 300px dan 240px ga kichraytirildi */
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: 140px; /* rasm balandligi moslab kichraytirildi */
+    object-fit: contain;
+}
+
+/* BUTTONLAR (BIROZ KICHRAYTIRILDI VA JOYIDA QOLDI) */
+.dark, .light, .sign-up, .sign-in, .add-to-cart {
+    width: 105px; /* 120px dan 105px ga kichraytirildi */
+    height: 35px; /* 40px dan 35px ga kichraytirildi */
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px; /* yozuv shrifti kichraytirildi */
+    transition: all 0.2s ease;
+}
+
+.dark {
+    background-color: #000;
+    color: #3cff2a;
+    border: 1px solid #3cff2a;
+}
+
+.light {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #3cff2a;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    gap: 15px;
+    width: 320px; /* tugmalar kichraygani uchun blok eni ham kichraydi */
+    margin: 0 auto;
+}
+
+.sign-up, .sign-in, .add-to-cart {
+    background-color: #ffa60c;
+    color: #000;
+    border: none;
+}
+
+.reg {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+    padding-top: 15px;  
+    margin: 0 auto;
+}
+
+
+.shopWin {
+    position: relative; 
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    background-color: transparent;
+    color: #ff0d0d; 
+    font-size: 28px;
+    margin-left: 90%;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s ease; /* Faqat kattalashish effekti uchun */
+}
+
+
+.shopWin-animate {
+    transform: scale(1.3); 
+    background-color: #fff;
+    color: red;
+}
+
+
+.cart-count {
+    position: absolute;
+    bottom: -6px; 
+    background-color:  inherit; 
+    color: #e01c1c; 
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid #171717;
+}
+/* SAVAT OYNASI */
+.shopWindow {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    max-width: 90vw;
+    height: 100vh;          
+    display: flex;
+    flex-direction: column; /* Elementlarni ustma-ust taxlaydi */
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #171717; 
+    border-left: 2px solid #3cff2a;
+    transition: right 0.3s ease; 
+    z-index: 100;
+}
+
+.shopWindow.shopWindow-active {
+    right: 0;
+}
+
+/* 1. SCROLL SHU BLOKDA ISHLAYDI */
+.cart-content {
+    flex: 1;                /* Oynadagi bo'sh joyni to'ldiradi */
+    overflow-y: auto;       /* Kontent ko'payganda vertikal scroll chiqaradi */
+    padding-right: 5px;     /* Scrollbar uchun biroz joy */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+/* Scrollbar dizaynini chiroyli yashil qilish (ixtiyoriy) */
+.cart-content::-webkit-scrollbar {
+    width: 6px;
+}
+.cart-content::-webkit-scrollbar-thumb {
+    background-color: #3cff2a;
+    border-radius: 10px;
+}
+
+/* 2. MAHSULOT BOX-SHOPTAN TOSHIB KETMASLIGI UCHUN */
+.box-shop {
+    display: flex;  
+    width: 100%;
+    height: auto;           /* Balandlik qat'iy bo'lmasligi kerak */
+    min-height: 90px; 
+    border: 1px solid #3cff2a;
+    padding: 10px;
+    box-sizing: border-box;
+    align-items: center;
+}
+
+/* 3. TUGMALAR VA TOTAL PASTDA QOTIB TURADI */
+.cart-footer {
+    border-top: 1px solid #3cff2a;
+    padding-top: 15px;
+    margin-top: auto;       /* Doim eng pastga tortib turadi */
+    background-color: #171717;
+}
+
+.total {
+    margin: 0 0 15px 0; 
+    font-size: 20px;
+    color: #3cff2a;
+    display: flex;
+    justify-content: space-between;
+}
+body {
+    color: #3cff2a;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #171717;
+}
+
+.mega-con {
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+}
+
+.con {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+input {
+    width: 40%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #3cff2a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    text-align: center;
+    outline: none;
+    background-color: transparent;
+    color: #fff;
+}
+
+.cards ul {
+    display: flex;
+    justify-content: center; 
+    flex-wrap: wrap;          
+    margin: 0 auto; 
+    gap: 20px;                  
+    padding: 0;
+    margin-top: 50px;
+    width: 100%;
+    max-width: 1500px;
+}
+
+li {
+    border: 1px solid #3cff2a;
+    border-radius: 10px;
+    list-style: none;
+    width: 300px; 
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: 180px;      
+    object-fit: contain;
+}
+
+.dark, .light, .sign-up, .sign-in, .add-to-cart {
+    width: 95px;         
+    height: 32px;        
+    font-size: 11px;     
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.dark {
+    background-color: #000;
+    color: #3cff2a;
+    border: 1px solid #3cff2a;
+}
+
+.light {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #3cff2a;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    gap: 30px;           
+    width: auto;         
+    margin: 0 auto;
+}
+
+.sign-up, .sign-in, .add-to-cart {
+    background-color: #ffa60c;
+    color: #000;
+    border: none;
+}
+
+.reg {
+    display: flex;
+    justify-content: center;
+    gap: 30px;           
+    align-items: center;
+    padding-top: 15px;  
+    margin: 0 auto;
+}
+
+.shopWin {
+    position: relative; 
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    background-color: transparent;
+    color: #000; 
+    font-size: 28px;
+    margin-left: 90%;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s ease;
+}
+
+.shopWin-animate {
+    transform: scale(1.3); 
+}
+
+.cart-count {
+    position: absolute;
+    bottom: -6px; 
+    background-color: #3cff2a; 
+    color: #171717; 
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid #171717;
+}
+
+.shopWindow {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    max-width: 90vw;
+    height: 100vh;          
+    display: flex;
+    flex-direction: column; 
+    overflow: hidden;       
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #171717; 
+    border-left: 2px solid #3cff2a;
+    transition: right 0.3s ease; 
+    z-index: 100;
+}
+
+.shopWindow.shopWindow-active {
+    right: 0;
+}
+
+.shop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.shop-head h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.close-cart {
+    background-color: transparent;
+    color: #3cff2a;
+    border: 1px solid #3cff2a;
+    border-radius: 50%; 
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cart-content {
+    flex: 1;                
+    overflow-y: auto;       
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 15px 0;
+    padding-right: 5px;
+}
+
+.cart-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cart-content::-webkit-scrollbar-thumb {
+    background-color: #3cff2a;
+    border-radius: 10px;
+}
+
+.cart-box {
+    width: 100%;
+}
+
+.box-shop {
+    display: flex;  
+    width: 100%;
+    height: auto;
+    min-height: 110px; 
+    border: 1px solid #3cff2a;
+    padding: 10px;
+    box-sizing: border-box;
+    align-items: center;
+}
+
+.detail-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    width: 100%;
+    gap: 10px;
+}
+
+.cart-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.m-title {
+    flex: 1;
+    min-width: 0;       
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cart-product-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.cart-price {
+    font-size: 14px;
+}
+
+.cart-quantity {
+    width: 40px;
+    background-color: transparent;
+    color: inherit;
+    border: 1px solid #3cff2a;
+    text-align: center;
+    outline: none;
+    padding: 2px;
+}
+
+#trash-bin {
+    font-size: 18px;
+    color: #ff3333; 
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cart-footer {
+    border-top: 1px solid #3cff2a;
+    padding-top: 15px;
+    margin-top: auto;
+    background-color: #171717;
+}
+
+.total {
+    margin: 0 0 15px 0; 
+    font-size: 18px;
+    color: #3cff2a;
+    display: flex;
+    justify-content: space-between;
+}
+
+.BuyNow {
+    display: block;
+    width: 100%;
+    height: 40px;
+    border: 1px solid #ff1e1e;
+    background-color: #ff1e1e;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    display: none;
+}
+
+.overlay.overlay-active {
+    display: block;
+}
+
+.loading-text {
+    font-size: 24px;
+    color: #3cff2a;
+    text-align: center;
+    width: 100%;
+    margin-top: 50px;
+}
+.BuyNow {
+    display: block;
+    width: 100%;
+    height: 40px;
+    border: 1px solid #ff1e1e;
+    background-color: #ff1e1e;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.loading-text {
+    font-size: 24px;
+    color: #3cff2a;
+    text-align: center;
+    width: 100%;
+    margin-top: 50px;
+}
+
+
+/* 1. Buttonlar o'lchamini biroz kichraytiramiz */
+.dark, .light, .sign-up, .sign-in, .add-to-cart {
+    width: 95px;         /* 105px dan 95px ga kichraytirildi */
+    height: 32px;        /* 35px dan 32px ga kichraytirildi */
+    font-size: 11px;     /* Shrifti ham mos ravishda kichraytirildi */
+}
+
+/* 2. Dark va Light modlar orasi */
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    gap: 50px; 
+    width: auto;        
+    margin: 0 auto;
+}
+
+/* 3. Sign up va Sign in orasi */
+.reg {
+    display: flex;
+    justify-content: center;
+    gap: 300px;
+    align-items: center;
+    padding-top: 15px;  
+    margin: 0 auto;
+}
